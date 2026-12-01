@@ -6,7 +6,7 @@
 	import { getUser, user } from '#lib/user/index.svelte.ts';
 	import { onMount } from 'svelte';
 	let { children }: LayoutProps = $props();
-	const hideNav = Object.keys(user).length !== 0;
+	const hideNav = $derived(Object.keys(user).length !== 0);
 
 	onMount(async () => {
 		try {

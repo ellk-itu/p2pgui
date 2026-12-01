@@ -1,12 +1,18 @@
 <script lang="ts">
+	import { register, user } from '#lib/user/index.svelte.ts';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { onMount } from 'svelte';
 	import z from 'zod';
+
+	const loggedIn = $derived(Object.keys(user).length > 0);
 
 	let email = $state('');
 	let emailValid: boolean | null = $state(null);
 
 	let password = $state('');
 	let passwordValid: boolean | null = $state(null);
+	let showPassword = $state(false);
 
 	let passwordRepeat = $state('');
 	let passwordRepeatValid: boolean | null = $state(null);
@@ -35,7 +41,20 @@
 		passwordRepeatValid = password === passwordRepeat;
 	};
 
-	// const handleRegister = () => {};
+	const handleRegister = async () => {
+		try {
+			await register({ email, password });
+			await goto(resolve('/home'));
+		} catch (e) {
+			console.log(e);
+		}
+	};
+
+	onMount(async () => {
+		if (loggedIn) {
+			await goto(resolve('/home'));
+		}
+	});
 </script>
 
 <div class="card w-full max-w-prose gap-6 bg-base-200 p-8">
@@ -60,29 +79,55 @@
 		</p>
 		<p class="label">Don't worry. I won't spam you with anything</p>
 		<legend class="fieldset-legend">Password</legend>
-		<input
-			name="passwordInput"
-			type="password"
-			class="input w-full"
-			class:input-error={passwordValid === false && email.length > 0}
-			oninput={(e) => (password = e.currentTarget.value)}
-			onfocusout={validatePassword}
-		/>
+		<label class="input w-full">
+			<input
+				name="passwordInput"
+				type={showPassword ? 'text' : 'password'}
+				class="w-full"
+				class:input-error={passwordValid === false && email.length > 0}
+				oninput={(e) => (password = e.currentTarget.value)}
+				onfocusout={validatePassword}
+			/>
+			<button
+				aria-label="toggle password visibility"
+				class="hover:cursor-pointer"
+				onclick={() => (showPassword = !showPassword)}
+			>
+				<span
+					class="h-6 w-6 fill-base-content opacity-50"
+					class:icon-[solar--eye-broken]={!showPassword}
+					class:icon-[solar--eye-off-broken]={showPassword}
+				></span>
+			</button>
+		</label>
 		<p class="label text-error" hidden={emailValid !== false || email.length === 0}>
 			This is not a valid password. Minimum 8 characters with one special character
 		</p>
 		<legend class="fieldset-legend">Repeat password</legend>
-		<input
-			name="passwordRepeatInput"
-			type="password"
-			class="input w-full"
-			class:input-error={passwordRepeatValid === false && email.length > 0}
-			oninput={(e) => (passwordRepeat = e.currentTarget.value)}
-			onfocusout={validatePasswordRepeat}
-		/>
+		<label class="input w-full">
+			<input
+				name="passwordRepeatInput"
+				type={showPassword ? 'text' : 'password'}
+				class="input w-full"
+				class:input-error={passwordRepeatValid === false && email.length > 0}
+				oninput={(e) => (passwordRepeat = e.currentTarget.value)}
+				onfocusout={validatePasswordRepeat}
+			/>
+			<button
+				aria-label="toggle password visibility"
+				class="hover:cursor-pointer"
+				onclick={() => (showPassword = !showPassword)}
+			>
+				<span
+					class="h-6 w-6 fill-base-content opacity-50"
+					class:icon-[solar--eye-broken]={!showPassword}
+					class:icon-[solar--eye-off-broken]={showPassword}
+				></span>
+			</button>
+		</label>
 		<p class="label text-error" hidden={emailValid !== false || email.length === 0}>
 			Doesn't match password
 		</p>
 	</fieldset>
-	<button class="btn w-full btn-primary">Register</button>
+	<button class="btn w-full btn-primary" onclick={handleRegister}>Register</button>
 </div>
