@@ -7,11 +7,13 @@ export const user: User | object = $state({});
 
 export const login = async (req: LoginRequest) => {
 	const res = await p2p.login(req);
+	localStorage.setItem(USER_TOKEN_KEY, res.accessToken);
 	Object.assign(user, res.user);
 };
 
 export const register = async (req: RegisterRequest) => {
 	const res = await p2p.register(req);
+	localStorage.setItem(USER_TOKEN_KEY, res.accessToken);
 	Object.assign(user, res.user);
 };
 
