@@ -1,3 +1,8 @@
+<script>
+	import Topnav from '#lib/components/topnav.svelte';
+</script>
+
+<Topnav></Topnav>
 <div class="hero min-h-screen">
 	<div class="hero-content flex-col text-left lg:flex-row-reverse">
 		<div class="bg card bg-base-200 p-8">
