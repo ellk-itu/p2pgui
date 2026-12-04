@@ -12,6 +12,9 @@
 			() => {},
 			() => {}
 		);
+
+		themeSvelte.init();
+		db.init();
 	});
 
 	$effect(() => {

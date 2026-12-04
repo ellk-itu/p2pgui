@@ -1,3 +1,6 @@
+import { browser } from '$app/env';
+const THEME_KEY = 'THEME';
+
 export const themeOptions = [
 	'light',
 	'dark',
@@ -41,6 +44,20 @@ class ThemeController {
 
 	constructor() {
 		this.currentTheme = $state('light');
+	}
+
+	init() {
+		if (!browser) {
+			throw new Error('Init in component initialization');
+		}
+
+		$effect(() => {
+			localStorage.setItem(THEME_KEY, this.currentTheme);
+		});
+
+		this.currentTheme =
+			(localStorage.getItem(THEME_KEY) as (typeof themeOptions)[number]) ??
+			(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	}
 }
 
