@@ -28,14 +28,11 @@
 		<div class="flex-1"></div>
 		<div class="divider"></div>
 		<div class="">
-			<button
-				class="btn btn-error"
-				onclick={() => {
-					userSvelte.logout();
-				}}
-			>
-				Logout
-			</button>
+			<a
+				class="btn icon-[solar--settings-linear] h-8 w-8"
+				aria-label="goto settings"
+				href={resolve('home/settings')}
+			></a>
 		</div>
 	</nav>
 	<div class="flex-1">

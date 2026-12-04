@@ -4,6 +4,7 @@
 	import type { LayoutProps } from './$types';
 	import { onMount } from 'svelte';
 	import userSvelte from '#lib/user.svelte.ts';
+	import themeSvelte from '#lib/theme.svelte.ts';
 	let { children }: LayoutProps = $props();
 
 	onMount(() => {
@@ -11,6 +12,10 @@
 			() => {},
 			() => {}
 		);
+	});
+
+	$effect(() => {
+		document.body.setAttribute('data-theme', themeSvelte.currentTheme);
 	});
 </script>
 

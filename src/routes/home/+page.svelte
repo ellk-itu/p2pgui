@@ -3,10 +3,12 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
+	let newChatId = $state('');
+
 	const handleConversation = async () => {
-		await goto(resolve('/chat'));
+		await goto(resolve('/home/chat/[id]', { id: newChatId }));
 	};
-</script>
+</script> 
 
 <div class="grid h-full grid-cols-10 grid-rows-10 gap-4 p-8">
 	<div class="card col-span-7 row-span-2 bg-base-200 p-4">
@@ -23,8 +25,12 @@
 	<div class="card col-span-7 row-span-2 bg-base-200 p-4">
 		<fieldset class="fieldset items-center">
 			<legend class="fieldset-legend">userId</legend>
-			<input type="text" class="input" />
-			<button class="btn btn-primary">Start A New Conversation</button>
+			<input
+				type="text"
+				class="input w-full"
+				oninput={(e) => (newChatId = e.currentTarget.value)}
+			/>
+			<button class="btn btn-primary" onclick={handleConversation}>Start A New Conversation</button>
 		</fieldset>
 	</div>
 </div>

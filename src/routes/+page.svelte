@@ -1,7 +1,5 @@
 <script>
 	import Topnav from '#lib/components/topnav.svelte';
-	import grain from '#lib/assets/grain.svg';
-	import cat from '#lib/assets/_.jpeg';
 </script>
 
 <Topnav></Topnav>
