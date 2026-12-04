@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 	import userSvelte from '#lib/user.svelte.ts';
 	import themeSvelte from '#lib/theme.svelte.ts';
+	import db from '#lib/db.ts';
 	let { children }: LayoutProps = $props();
 
 	onMount(() => {
@@ -14,7 +15,6 @@
 		);
 
 		themeSvelte.init();
-		db.init();
 	});
 
 	$effect(() => {

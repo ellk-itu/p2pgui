@@ -1,8 +1,17 @@
 import { p2p } from '#lib/p2plib.ts';
 import { browser } from '$app/env';
-import type { LoginRequest, RegisterRequest, User } from 'p2plib';
+import type { LoginRequest, RegisterRequest } from 'p2plib';
 
 const USER_TOKEN_KEY = 'USER_TOKEN';
+
+export interface User {
+	displayName?: string;
+	profileImage?: string;
+	email?: string;
+	id: string;
+	createdAt: string;
+	username: string;
+}
 
 class UserAdapter {
 	user: User | null;
