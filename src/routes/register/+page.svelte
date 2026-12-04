@@ -9,6 +9,9 @@
 	let email = $state('');
 	let emailValid: boolean | null = $state(null);
 
+	let username = $state('');
+	let usernameValid: boolean | null = $state(null);
+
 	let password = $state('');
 	let passwordValid: boolean | null = $state(null);
 	let showPassword = $state(false);
@@ -40,9 +43,13 @@
 		passwordRepeatValid = password === passwordRepeat;
 	};
 
+	const validateUsername = () => {
+		usernameValid = username.length > 0;
+	};
+
 	const handleRegister = async () => {
 		try {
-			await userSvelte.register({ email, password });
+			await userSvelte.register({ email, username, password });
 			await goto(resolve('/home'));
 		} catch (e) {
 			console.log(e);
@@ -79,6 +86,18 @@
 				This is not a valid email
 			</p>
 			<p class="label">Don't worry. I won't spam you with anything</p>
+			<legend class="fieldset-legend">Username</legend>
+			<input
+				name="usernameInput"
+				type="text"
+				class="input w-full"
+				class:input-error={usernameValid === false && username.length > 0}
+				oninput={(e) => (username = e.currentTarget.value)}
+				onfocusout={validateUsername}
+			/>
+			<p class="label text-error" hidden={usernameValid !== false || username.length === 0}>
+				You must have a username
+			</p>
 			<legend class="fieldset-legend">Password</legend>
 			<label class="input w-full">
 				<input
